@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, type Plugin, searchForWorkspaceRoot } from "vite";
 import vue from "@vitejs/plugin-vue";
 import vueDevTools from 'vite-plugin-vue-devtools'
 import viteCompression from "vite-plugin-compression";
@@ -56,5 +56,10 @@ export default defineConfig({
   },
   css: {
     devSourcemap: true,
+  },
+  server: {
+    fs: {
+      strict: false,
+    },
   },
 });

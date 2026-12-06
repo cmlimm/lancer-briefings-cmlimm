@@ -34,17 +34,34 @@
 				</div>
 			</div>
 		</section>
+		<section id="characters" :class="{ animate: animate }" class="section-container">
+			<div class="section-header clipped-medium-backward">
+				<img src="/icons/clockwork.svg" />
+				<h1>CHARACTERS</h1>
+			</div>
+			<div class="section-content-container">
+				<div class="characters-list-container">
+					<Character
+						v-for="item in characters"
+						:key="item.name"
+						:character="item"
+						:animate="animate"/>
+				</div>
+			</div>
+		</section>
 	</div>
 </template>
 
 <script>
 import { VueMarkdownIt } from '@f3ve/vue-markdown-it';
 import Event from "@/components/Event.vue";
+import Character from "@/components/Character.vue";
 
 export default {
 	components: {
 		VueMarkdownIt,
 		Event,
+		Character,
 	},
 	props: {
 		animate: {
@@ -55,6 +72,10 @@ export default {
 			type: Array,
 			required: true,
 		},
+		characters: {
+			type: Array,
+			required: true,
+		}
 	},
 	data() {
 		return {

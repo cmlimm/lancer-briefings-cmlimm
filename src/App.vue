@@ -4,7 +4,7 @@
 		<Sidebar :animate="animate" :class="{ animate: animate }" />
 	</div>
 	<div id="router-view-container">
-		<router-view :animate="animate" :initial-slug="initialSlug" :missions="missions" :events="events"
+		<router-view :animate="animate" :initial-slug="initialSlug" :missions="missions" :events="events" :characters="characters"
 			:pilots="pilots" :clocks="clocks" :reserves="reserves" />
 	</div>
 	<svg style="visibility: hidden; position: absolute" width="0" height="0" xmlns="http://www.w3.org/2000/svg"
@@ -44,6 +44,7 @@ export default {
 			pilotSpecialInfo: Config.pilotSpecialInfo,
 			clocks: [],
 			events: [],
+			characters: [],
 			missions: [],
 			pilots: [],
 			reserves: [],
@@ -54,6 +55,7 @@ export default {
 		this.setTitleFavicon(Config.defaultTitle + " MISSION BRIEFING", withBase(Config.icon));
 		this.importMissions(import.meta.glob("@/assets/missions/*.md", { query: '?raw', import: 'default' }));
 		this.importEvents(import.meta.glob("@/assets/events/*.md", { query: '?raw', import: 'default' }));
+		this.importCharacters(import.meta.glob("@/assets/characters/*.md", { query: '?raw', import: 'default' }));
 		this.importClocks(import.meta.glob("@/assets/clocks/*.json"));
 		this.importReserves(import.meta.glob("@/assets/reserves/*.json"));
 		this.importPilots(import.meta.glob("@/assets/pilots/*.json"));
@@ -95,6 +97,20 @@ export default {
 				this.events = [...this.events, event];
 			});
 			this.events = this.events.reverse();
+		},
+		async importCharacters(files) {
+			let filePromises = Object.keys(files).map(path => files[path]());
+			let fileContents = await Promise.all(filePromises);
+			fileContents.forEach(content => {
+				let character = {};
+				character["name"] = content.split("\n")[0];
+				character["age"] = content.split("\n")[1];
+				character["pronounces"] = content.split("\n")[2];
+				character["affiliation"] = content.split("\n")[3];
+				character["thumbnail"] = content.split("\n")[4];
+				character["description"] = content.split("\n").splice(5).join("\n");
+				this.characters = [...this.characters, character];
+			});
 		},
 		async importClocks(files) {
 			let filePromises = Object.keys(files).map(path => files[path]());
