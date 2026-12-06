@@ -1,7 +1,7 @@
 BEAT 4: WIDOWMAKER
 HERCYNIA
 Early Spring, 5016U
-src/assets/events/004.png
+https://raw.githubusercontent.com/cmlimm/lancer-briefings-cmlimm/refs/heads/master/src/assets/events/004.png
 
 * Снайпер нападает на площадку
 * Побег Дорте
