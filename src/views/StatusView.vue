@@ -1,18 +1,32 @@
 <template>
 	<div id="status" :class="{ animate: animateView }" :style="{ 'animation-delay': animationDelay }"
 		class="content-container">
-		<section id="missions" class="section-container" :style="{ 'animation-delay': animationDelay }">
-			<div class="section-header clipped-medium-backward">
-				<img src="/icons/campaign.svg" />
-				<h1>Mission Log</h1>
-			</div>
-			<div class="section-content-container">
-				<div class="mission-list-container">
-					<Mission v-for="item in missions" :key="item.slug" :mission="item" :selected="missionSlug"
-						@click="selectMission(item.slug)" />
+		<div>
+			<section id="missions" class="section-container" :style="{ 'animation-delay': animationDelay }">
+				<div class="section-header clipped-medium-backward">
+					<img src="/icons/campaign.svg" />
+					<h1>Mission Log</h1>
 				</div>
-			</div>
-		</section>
+				<div class="section-content-container">
+					<div class="mission-list-container">
+						<Mission v-for="item in missions" :key="item.slug" :mission="item" :selected="missionSlug"
+							@click="selectMission(item.slug)" />
+					</div>
+				</div>
+			</section>
+			<section id="clocks" class="section-container" :style="{ 'animation-delay': animationDelay }">
+				<div class="section-header clipped-medium-backward">
+					<img src="/icons/protocol.svg" />
+					<h1>Clocks</h1>
+				</div>
+				<div class="section-content-container">
+					<div class="clocks-list-container">
+						<Clock v-for="item in clocks" :key="item.name" :clock="item" :animate="animate"
+							:animation-delay="clockAnimationDelay" />
+					</div>
+				</div>
+			</section>
+		</div>
 		<section id="assignment" class="section-container" :style="{ 'animation-delay': animationDelay }">
 			<div class="section-header clipped-medium-backward">
 				<img src="/icons/deployable.svg" />
@@ -22,7 +36,6 @@
 				<vue-markdown-it :source="missionMarkdown" class="markdown" />
 			</div>
 		</section>
-		<div>
 		<section id="reserves" class="section-container" :style="{ 'animation-delay': animationDelay }">
 			<div class="section-header clipped-medium-backward">
 				<img src="/icons/squad.svg" />
@@ -34,19 +47,6 @@
 				</div>
 			</div>
 		</section>
-		<section id="clocks" class="section-container" :style="{ 'animation-delay': animationDelay }">
-			<div class="section-header clipped-medium-backward">
-				<img src="/icons/protocol.svg" />
-				<h1>Clocks</h1>
-			</div>
-			<div class="section-content-container">
-				<div class="clocks-list-container">
-					<Clock v-for="item in clocks" :key="item.name" :clock="item" :animate="animate"
-						:animation-delay="clockAnimationDelay" />
-				</div>
-			</div>
-		</section>
-	</div>
 	</div>
 </template>
 

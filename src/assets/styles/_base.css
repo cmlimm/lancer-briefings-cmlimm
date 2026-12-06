@@ -351,9 +351,8 @@ div .content-container {
 section.section-container {
 	display: flex;
 	flex-direction: column;
-	margin: 50px 5px 30px 20px;
+	margin: 30px 20px 30px 15px;
 	width: 393px;
-	height: 100%;
 }
 
 section.section-container#assignment {
@@ -368,8 +367,8 @@ section.section-container#clocks {
 	display: flex;
 	flex-direction: column;
 	margin: 30px 20px 30px 15px;
-	width: 343px;
-	height: 377px;
+	width: 400px;
+	height: auto;
 }
 
 section.section-container#reserves {
@@ -379,8 +378,8 @@ section.section-container#reserves {
 section.section-container#events-logs {
 	display: flex;
 	flex-direction: column;
-	margin: 50px 90px;
-	width: 1179px;
+	margin: 30px 20px 30px 15px;
+	width: 800px;
 	height: 714px;
 }
 
@@ -389,7 +388,7 @@ section.section-container#events-logs .rhombus-back {
 	left: -2em;
 }
 
-.event-list-container {
+.event-list-container, .character-list-container {
 	height: 666px;
 }
 
@@ -465,7 +464,7 @@ section .section-header h1 {
 }
 
 .mission-list-container {
-	height: 661px;
+	height: auto;
 	overflow: auto;
 }
 
@@ -607,18 +606,18 @@ section .section-header h1 {
 	padding-left: 1em;
 }
 
-.events-list-container {
+.events-list-container, .characters-list-container {
 	display: flex;
 	flex-direction: column;
 	height: 665px;
 }
 
-.event {
+.event, .character {
 	padding: 1em;
 	border-bottom: 1px solid var(--primary-color);
 }
 
-.event .name h1 {
+.event .name h1, .character .name h1 {
 	line-height: 1.5em;
 	font-size: 12px;
 	font-family: "Roboto", sans-serif;
@@ -627,7 +626,7 @@ section .section-header h1 {
 	text-transform: uppercase;
 }
 
-.event .name h2 {
+.event .name h2, .character .name h2 {
 	line-height: 1.5em;
 	font-size: 18px;
 	font-family: "Titillium Web", sans-serif;
@@ -636,7 +635,7 @@ section .section-header h1 {
 	text-transform: uppercase;
 }
 
-.event .preview {
+.event .preview, .character .preview {
 	line-height: 1.5em;
 	font-size: 16px;
 	font-weight: 400;
@@ -644,13 +643,13 @@ section .section-header h1 {
 	color: var(--text-location);
 }
 
-.event .thumbnail {
+.event .thumbnail, .character .thumbnail {
 	object-fit: cover;
 	width: 100%;
 	height: 150px;
 }
 
-.event a {
+.event a, .character a {
 	line-height: 1.5em;
 	font-size: 16px;
 	font-weight: 600;
@@ -1204,15 +1203,15 @@ section .section-header h1 {
 	background-color: var(--text-pilot-code);
 }
 
-.event-modal {
+.event-modal, .character-modal {
 	position: relative;
 }
 
-.event-modal .pilot-header-container {
+.event-modal .pilot-header-container, .character-modal .pilot-header-container {
 	display: flex;
 }
 
-.event-modal div .section-header {
+.event-modal div .section-header, .character-modal div .section-header {
 	background-color: var(--primary-color);
 	border-color: var(--primary-color);
 	height: 52px;
@@ -1223,7 +1222,7 @@ section .section-header h1 {
 	color: var(--title-color);
 }
 
-.event-modal div .section-header h1 {
+.event-modal div .section-header h1, .character-modal div .section-header h1 {
 	font-size: 26px;
 	margin: 0%;
 	align-self: center;
@@ -1234,7 +1233,7 @@ section .section-header h1 {
 	color: var(--title-color);
 }
 
-.event-modal .rhombus-back {
+.event-modal .rhombus-back, .character-modal .rhombus-back {
 	transform: skew(0.785398rad) !important;
 	background-color: var(--primary-color);
 	border-color: var(--primary-color);
@@ -1246,7 +1245,7 @@ section .section-header h1 {
 	top: -38px;
 }
 
-.event-modal div.event {
+.event-modal div.event, .character-modal div.character {
 	background-color: var(--secondary-color);
 	border: 1px solid var(--primary-color);
 	margin-top: -38px;
@@ -1254,7 +1253,7 @@ section .section-header h1 {
 	height: 662px;
 }
 
-.event-modal div.event div.markdown {
+.event-modal div.event div.markdown, .character-modal div.character div.markdown {
 	height: 600px;
 	width: 888px;
 	margin-left: -18px;
@@ -1365,7 +1364,7 @@ section .section-header h1 {
 .clocks-list-container {
 	display: flex;
 	flex-direction: column;
-	height: 330px;
+	height: auto;
 }
 
 .clock-container {
@@ -1472,12 +1471,12 @@ div.markdown {
 }
 
 
-.event div.markdown {
+.event div.markdown, .character div.markdown {
 	height: 100%;
 }
 
 div.markdown p {
-	margin: 1em 0;
+	margin: 0.1em 0;
 }
 
 div.markdown hr {
@@ -1496,10 +1495,11 @@ div.markdown p strong {
 
 div.markdown h1 {
 	margin: 0px;
-	margin-bottom: 0.25em;
+	margin-top: 2em;
+	margin-bottom: 0.5em;
 	line-height: 1.5em;
 	font-family: "Raleway", sans-serif;
-	font-size: 10px;
+	font-size: 12px;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 3px;
