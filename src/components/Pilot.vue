@@ -2,8 +2,8 @@
   <div class="grid-item pilot-identity" style="color:white!important">
     <div class="header">
       <div class="col grow-max">
-        <div class="heading h1 pilot-header">{{ pilot.callsign }}</div>
-        <div class="heading h2 pilot-header">({{ pilot.name }}) </div>
+        <div class="heading h1">{{ pilot.callsign }}</div>
+        <div class="heading h2">({{ pilot.name }}) </div>
       </div>
       <div class="col"><img src="/faction-logos/union.svg"></div>
     </div>
@@ -78,7 +78,7 @@
             </div>
             <div style="width:100%">
               BIOMETRIC RECORD VALID [[{{ randomNumber(14, 22) }}PB]]<br />
-              OHM C//{{ timeStamp(pilot.lastModified) }}
+              OHM C//{{ timeStamp(pilot.save.lastModified) }}
             </div>
           </div>
         </div>
@@ -134,24 +134,23 @@
 
 <script>
 import 'external-svg-loader'
-import { withBase } from '@/utils/withBase'
 import lancerData from '@massif/lancer-data'
-import ktbData from 'lancer-ktb-data'
-import nrfawData from 'lancer-nrfaw-data'
-import longrimData from 'lancer-longrim-data'
+import ktbData from '@massif/ktb-data'
+import nrfawData from '@massif/wallflower-data'
+import longrimData from '@massif/long-rim-data'
+import dustgraveData from '@massif/dustgrave-data'
+import osrData from '@massif/osr-data'
+import owsData from '@massif/ows-data'
+import sotwData from '@massif/sotw-data'
+import ssmrData from '@massif/ssmr-data'
 
-import dustgraveData from '@/assets/LCPs/dustgrave-data'
-import ktbLcpData from '@/assets/LCPs/ktb-data'
-import longRimLcpData from '@/assets/LCPs/long-rim-data'
-import osrData from '@/assets/LCPs/osr-data'
-import owsData from '@/assets/LCPs/ows-data'
-import sotwData from '@/assets/LCPs/sotw-data'
-import ssmrData from '@/assets/LCPs/ssmr-data'
-import wallflowerData from '@/assets/LCPs/wallflower-data'
-// Local LCPs from src/assets/LCPs. Each folder's index.js exposes frames, pilot_gear, systems, weapons
-// and talents. They come after the npm packages, so items those already provide resolve the same as before.
-const localLcps = [ktbLcpData, longRimLcpData, dustgraveData, osrData, owsData, sotwData, ssmrData, wallflowerData]
-const fromLocalLcps = (key) => localLcps.flatMap((lcp) => lcp[key])
+import wallflowerData from '@/assets/LCPs/wallflower-data-2.0.5'
+/*Append the datasets within computed if your LCP has new items.
+EX:
+pilotGear() {
+  return [...lancerData.pilot_gear, ...wallflowerData.pilot_gear]
+},
+*/
 
 import PilotModal from '@/components/modals/PilotModal.vue'
 import MechModal from '@/components/modals/MechModal.vue'
@@ -185,35 +184,35 @@ export default {
   },
   computed: {
     pilotPortrait() {
-      return withBase(`/pilots/${this.pilot.callsign.toUpperCase()}.webp`)
+      return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
     },
     mechPortrait() {
-      return withBase(`/mechs/${this.pilot.callsign.toUpperCase()}.webp`)
+      return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
     },
     pilotGear() {
-      return [...lancerData.pilot_gear, ...fromLocalLcps('pilot_gear')]
+      return [...lancerData.pilot_gear, ...dustgraveData.pilot_gear, ...sotwData.pilot_gear, ...ssmrData.pilot_gear]
     },
     mechWeapons() {
-      return [...lancerData.weapons, ...ktbData.weapons, ...nrfawData.weapons, ...longrimData.weapons, ...fromLocalLcps('weapons')]
+      return [...lancerData.weapons, ...ktbData.weapons, ...nrfawData.weapons, ...longrimData.weapons, ...dustgraveData.weapons, ...osrData.weapons, ...owsData.weapons, ...sotwData.weapons, ...ssmrData.weapons]
     },
     mechSystems() {
-      return [...lancerData.systems, ...ktbData.systems, ...nrfawData.systems, ...longrimData.systems, ...fromLocalLcps('systems')]
+      return [...lancerData.systems, ...ktbData.systems, ...nrfawData.systems, ...longrimData.systems, ...dustgraveData.systems, ...osrData.systems, ...owsData.systems, ...sotwData.systems, ...ssmrData.systems]
     },
     talents() {
-      return [...lancerData.talents, ...ktbData.talents, ...nrfawData.talents, ...longrimData.talents, ...fromLocalLcps('talents')]
+      return [...lancerData.talents, ...ktbData.talents, ...nrfawData.talents, ...longrimData.talents, ...dustgraveData.talents, ...osrData.talents, ...ssmrData.talents]
     },
     skills() {
       return [...lancerData.skills]    
     },
     bonds() {
-      return [...ktbData.bonds]
+      return [...ktbData.bonds, ...sotwData.bonds]
     },
     frames() {
-      return [...lancerData.frames, ...ktbData.frames, ...nrfawData.frames, ...longrimData.frames, ...fromLocalLcps('frames')]
+      return [...lancerData.frames, ...ktbData.frames, ...nrfawData.frames, ...longrimData.frames, ...dustgraveData.frames, ...osrData.frames, ...owsData.frames, ...sotwData.frames, ...ssmrData.frames]
     },
     mechManufacturerIcon() {
       if (this.activeMech.manufacturer)
-        return withBase(`/faction-logos/${this.activeMech.manufacturer.toLowerCase()}.svg`)
+        return `/faction-logos/${this.activeMech.manufacturer.toLowerCase()}.svg`
       return ''
     },
     pilotCode() {
@@ -255,7 +254,7 @@ export default {
       })
     },
     getActiveMech() {
-      const activeMechID = this.pilot.state.active_mech_id
+      const activeMechID = this.pilot.favorite_mech
       const mech = this.pilot.mechs.find((obj) => {
         return obj.id === activeMechID
       })
@@ -301,11 +300,11 @@ export default {
     },
     getSkill(skill) {
       let sk = this.skills.find((x) => x.id == skill.id);
-      return (sk?.name ?? skill.id) + " +" + (skill.rank * 2)
+      return sk.name + " +" + (skill.rank * 2)
     },
     getTalent(id, value) {
       let talent = this.talents.find((x) => x.id == id);
-      let response = (talent?.name ?? id) + " "
+      let response = talent.name + " "
 
       for (let i = 0; i < value; i++) {
         response += "I"
@@ -314,7 +313,7 @@ export default {
     },
     getLicense(id, value) {
       let frame = this.frames.find((x) => x.id == id);
-      let response = (frame ? frame.source + " " + frame.name : id) + " "
+      let response = frame.source + " " + frame.name + " "
 
       for (let i = 0; i < value; i++) {
         response += "I"
