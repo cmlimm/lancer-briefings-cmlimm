@@ -40,16 +40,11 @@ export default defineConfig({
   },
   optimizeDeps: {
     include: [
-      "@massif/dustgrave-data",
-      "@massif/ktb-data",
-      "@massif/lancer-data",
-      "@massif/long-rim-data",
-      "@massif/osr-data",
-      "@massif/ows-data",
-      "@massif/sotw-data",
-      "@massif/ssmr-data",
-      "@massif/wallflower-data",
-      ],
+      "lancer-data",
+      "lancer-ktb-data",
+      "lancer-nrfaw-data",
+      "lancer-longrim-data"
+    ],
   },
   build: {
     sourcemap: true,

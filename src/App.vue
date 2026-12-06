@@ -4,7 +4,7 @@
 		<Sidebar :animate="animate" :class="{ animate: animate }" />
 	</div>
 	<div id="router-view-container">
-		<router-view :animate="animate" :initial-slug="initialSlug" :missions="missions" :events="events"
+		<router-view :animate="animate" :initial-slug="initialSlug" :missions="missions" :events="events" :characters="characters"
 			:pilots="pilots" :clocks="clocks" :reserves="reserves" />
 	</div>
 	<svg style="visibility: hidden; position: absolute" width="0" height="0" xmlns="http://www.w3.org/2000/svg"
@@ -27,6 +27,7 @@
 import Header from "./components/layout/Header.vue";
 import Sidebar from "./components/layout/Sidebar.vue";
 import Config from "@/assets/info/general-config.json";
+import { withBase } from "@/utils/withBase";
 
 export default {
 	components: {
@@ -38,11 +39,12 @@ export default {
 		return {
 			animate: Config.animate,
 			initialSlug: Config.initialSlug,
-			planetPath: Config.planetPath,
+			planetPath: withBase(Config.planetPath),
 			header: Config.header,
 			pilotSpecialInfo: Config.pilotSpecialInfo,
 			clocks: [],
 			events: [],
+			characters: [],
 			missions: [],
 			pilots: [],
 			reserves: [],
@@ -50,15 +52,13 @@ export default {
 		};
 	},
 	created() {
-		this.setTitleFavicon(Config.defaultTitle + " MISSION BRIEFING", Config.icon);
+		this.setTitleFavicon(Config.defaultTitle + " MISSION BRIEFING", withBase(Config.icon));
 		this.importMissions(import.meta.glob("@/assets/missions/*.md", { query: '?raw', import: 'default' }));
 		this.importEvents(import.meta.glob("@/assets/events/*.md", { query: '?raw', import: 'default' }));
+		this.importCharacters(import.meta.glob("@/assets/characters/*.md", { query: '?raw', import: 'default' }));
 		this.importClocks(import.meta.glob("@/assets/clocks/*.json"));
 		this.importReserves(import.meta.glob("@/assets/reserves/*.json"));
 		this.importPilots(import.meta.glob("@/assets/pilots/*.json"));
-	},
-	mounted() {
-		this.$router.push("/status");
 	},
 	methods: {
 		setTitleFavicon(title, favicon) {
@@ -98,6 +98,20 @@ export default {
 			});
 			this.events = this.events.reverse();
 		},
+		async importCharacters(files) {
+			let filePromises = Object.keys(files).map(path => files[path]());
+			let fileContents = await Promise.all(filePromises);
+			fileContents.forEach(content => {
+				let character = {};
+				character["name"] = content.split("\n")[0];
+				character["age"] = content.split("\n")[1];
+				character["pronounces"] = content.split("\n")[2];
+				character["affiliation"] = content.split("\n")[3];
+				character["thumbnail"] = content.split("\n")[4];
+				character["description"] = content.split("\n").splice(5).join("\n");
+				this.characters = [...this.characters, character];
+			});
+		},
 		async importClocks(files) {
 			let filePromises = Object.keys(files).map(path => files[path]());
 			let fileContents = await Promise.all(filePromises);
@@ -112,43 +126,62 @@ export default {
 				this.reserves = JSON.parse(JSON.stringify(content)).default;
 			});
 		},
+		normalizePilot(json) {
+			if (!(json.EXPORT_TYPE && json.data)) return json;
+			const pilot = { ...json.data };
+			pilot.state = pilot.state ?? { active_mech_id: pilot.favorite_mech || pilot.mechs?.[0]?.id };
+			pilot.lastModified = pilot.lastModified ?? pilot.save?.lastModified;
+			pilot.loadout = pilot.loadout ?? pilot.loadouts?.[0];
+			pilot.portrait = pilot.portrait ?? pilot.img?.portrait ?? "";
+			pilot.cloud_portrait = pilot.cloud_portrait ?? pilot.img?.cloud_portrait ?? "";
+			pilot.clocks = pilot.clocks ?? [];
+			pilot.reserves = pilot.reserves ?? [];
+			return pilot;
+		},
 		async importPilots(files) {
-			let filePromises = Object.keys(files).map(path => files[path]());
-			let fileContents = await Promise.all(filePromises);
-			fileContents.forEach(content => {
-				let pilotFromJson = JSON.parse(JSON.stringify(content)).data;
-				// In case the pilot was added from a copy on compcon via sharecode, remove the "reference mark" symbol
-				pilotFromJson.name = pilotFromJson.name.replace("※", "");
-				pilotFromJson.callsign = pilotFromJson.callsign.replace("※", "");
-				let pilotFromVue = this.pilotSpecialInfo[pilotFromJson.callsign.toUpperCase()];
-				let pilot = {
-					...pilotFromJson,
-					...pilotFromVue,
-				};
-				this.pilots = [...this.pilots, pilot];
-				pilot.bond.clocks.forEach(content => {
-					let clock = {};
-					clock["type"] = `Pilot Project // ${pilot.callsign}`;
-					clock["result"] = "";
-					clock["name"] = content.title;
-					clock["description"] = content.description;
-					clock["value"] = content.progress;
-					clock["max"] = content.segments;
-					clock["color"] = "#3CB043";
-					this.clocks = [...this.clocks, clock];
-				});
+			const paths = Object.keys(files);
+			let fileContents = await Promise.all(paths.map(path => files[path]()));
+			fileContents.forEach((content, index) => {
+				try {
+					this.addPilot(content);
+				} catch (error) {
+					console.error(`Failed to load pilot ${paths[index]}:`, error);
+				}
+			});
+		},
+		addPilot(content) {
+			let pilotFromJson = this.normalizePilot(JSON.parse(JSON.stringify(content.default ?? content)));
+			// In case the pilot was added from a copy on compcon via sharecode, remove the "reference mark" symbol
+			pilotFromJson.name = pilotFromJson.name.replace("※", "");
+			pilotFromJson.callsign = pilotFromJson.callsign.replace("※", "");
+			let pilotFromVue = this.pilotSpecialInfo[pilotFromJson.callsign.toUpperCase()];
+			let pilot = {
+				...pilotFromJson,
+				...pilotFromVue,
+			};
+			this.pilots = [...this.pilots, pilot];
+			pilot.clocks.forEach(content => {
+				let clock = {};
+				clock["type"] = `Pilot Project // ${pilot.callsign}`;
+				clock["result"] = "";
+				clock["name"] = content.title;
+				clock["description"] = content.description;
+				clock["value"] = content.progress;
+				clock["max"] = content.segments;
+				clock["color"] = "#3CB043";
+				this.clocks = [...this.clocks, clock];
+			});
 
-				pilot.reserves.forEach(content => {
-					let reserve = {};
-					reserve["type"] = content.type;
-					reserve["name"] = content.name;
-					reserve["description"] = content.description;
-					reserve["label"] = content.label;
-					reserve["cost"] = content.cost;
-					reserve["notes"] = content.notes;
-					reserve["callsign"] = pilot.callsign.toUpperCase();
-					this.reserves = [...this.reserves, reserve];
-				});
+			pilot.reserves.forEach(content => {
+				let reserve = {};
+				reserve["type"] = content.type;
+				reserve["name"] = content.name;
+				reserve["description"] = content.description;
+				reserve["label"] = content.label;
+				reserve["cost"] = content.cost;
+				reserve["notes"] = content.notes;
+				reserve["callsign"] = pilot.callsign.toUpperCase();
+				this.reserves = [...this.reserves, reserve];
 			});
 		},
 	},
