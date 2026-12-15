@@ -1,5 +1,5 @@
 BEAT 4: WIDOWMAKER
-HERCYNIA
+EVERGREEN
 Early Spring, 5016U
 https://raw.githubusercontent.com/cmlimm/lancer-briefings-cmlimm/refs/heads/master/src/assets/events/004.png
 
