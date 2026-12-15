@@ -358,7 +358,7 @@ section.section-container {
 section.section-container#assignment {
 	display: flex;
 	flex-direction: column;
-	width: 786px;
+	width: 700px;
 	height: 714px;
 }
 
@@ -372,14 +372,15 @@ section.section-container#clocks {
 }
 
 section.section-container#reserves {
-	margin-top: 50px;
+	margin-top: 30px;
+	width: 350px;
 }
 
 section.section-container#events-logs {
 	display: flex;
 	flex-direction: column;
 	margin: 30px 20px 30px 15px;
-	width: 800px;
+	width: 700px;
 	height: 714px;
 }
 
@@ -975,7 +976,7 @@ section .section-header h1 {
 	height: 662px;
 }
 
-.grid-item div.pilot div.markdown {
+.grid-item div.pilot {
 	height: 662px;
 }
 
@@ -1044,7 +1045,7 @@ section .section-header h1 {
 	width: 888px;
 	height: 662px;
 }
-.pilot-modal div.pilot div.markdown {
+.pilot-modal div.pilot {
 	height: 662px;
 }
 .pilot-modal.portrait .pilot {
@@ -1253,7 +1254,7 @@ section .section-header h1 {
 	height: 662px;
 }
 
-.event-modal div.event div.markdown, .character-modal div.character div.markdown {
+.event-modal div.event, .character-modal div.character {
 	height: 600px;
 	width: 888px;
 	margin-left: -18px;
@@ -1449,15 +1450,12 @@ section .section-header h1 {
 }
 
 div.markdown {
-	padding-left: 1em;
-	padding-right: 1em;
 	font-size: 16px;
 	margin: 0%;
 	font-family: "Titillium Web", cursive;
 	font-weight: 400;
 	color: var(--text-markdown-p);
 	border-bottom: 1px solid var(--primary-color);
-	height: 350px;
 	overflow: auto;
 	/* For Firefox */
 	scrollbar-width: thin;
@@ -1468,11 +1466,6 @@ div.markdown {
 	padding-top: 1em;
 	padding-left: 2em;
 	padding-right: 2em;
-}
-
-
-.event div.markdown, .character div.markdown {
-	height: 100%;
 }
 
 div.markdown p {
@@ -1559,9 +1552,7 @@ div.markdown ol li {
 }
 
 #events .markdown {
-	height: 666px;
 	padding-top: 1em;
-	padding-bottom: 1em;
 	border-bottom: none;
 }
 

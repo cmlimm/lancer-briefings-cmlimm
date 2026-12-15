@@ -32,11 +32,18 @@
 					</div>
 					<vue-markdown-it :source="selectedEvent.content" class="markdown" />
 				</div>
+				<div class="event" v-else="events[0].title">
+					<div class="name">
+						<h1>{{ events[0].location }} // {{ events[0].time }}</h1>
+						<h2>{{ events[0].title }}</h2>
+					</div>
+					<vue-markdown-it :source="events[0].content" class="markdown" />
+				</div>
 			</div>
 		</section>
 		<section id="characters" :class="{ animate: animate }" class="section-container">
 			<div class="section-header clipped-medium-backward">
-				<img src="/icons/clockwork.svg" />
+				<img src="/icons/npc.svg" />
 				<h1>CHARACTERS</h1>
 			</div>
 			<div class="section-content-container">
@@ -54,6 +61,7 @@
 
 <script>
 import { VueMarkdownIt } from '@f3ve/vue-markdown-it';
+import { ref, watch } from 'vue'
 import Event from "@/components/Event.vue";
 import Character from "@/components/Character.vue";
 
@@ -88,6 +96,6 @@ export default {
 		selectEvent(event) {
 			this.selectedEvent = event;
 		}
-	}
+	},
 };
 </script>

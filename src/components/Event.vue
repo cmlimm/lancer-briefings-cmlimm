@@ -5,14 +5,14 @@
 			<h2>{{ event.title }}</h2>
 		</div>
 		<img class="thumbnail" :src="event.thumbnail" />
-		<div class="preview">
-			{{ getPreview }}
-		</div>
+		<vue-markdown-it :source="getPreview" class="markdown" />
+
 		<a @click.prevent="selectEvent">Read More</a>
 	</div>
 </template>
 
 <script>
+import { VueMarkdownIt } from '@f3ve/vue-markdown-it';
 import EventModal from "@/components/modals/EventModal.vue";
 
 import removeMd from "remove-markdown";
@@ -20,6 +20,7 @@ import removeMd from "remove-markdown";
 export default {
 	name: "Event",
 	components: {
+		VueMarkdownIt,
 		EventModal,
 	},
 	props: {
@@ -28,14 +29,9 @@ export default {
 			required: true,
 		},
 	},
-	data() {
-		return {
-			removeMd,
-		};
-	},
 	computed: {
 		getPreview() {
-			return this.removeMd(this.event.content).substring(0, 200) + "...";
+			return this.event.content.substring(0, 100) + "...";
 		},
 	},
 	methods: {
