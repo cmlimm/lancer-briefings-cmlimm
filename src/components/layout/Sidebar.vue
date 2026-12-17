@@ -21,6 +21,10 @@
 					<img src="/icons/events.svg" />
 					<span>Logs</span>
 				</router-link>
+				<router-link class="clipped-bottom-right" to="/npcs">
+					<img src="/icons/npc.svg" />
+					<span>NPCs</span>
+				</router-link>
 			</o-sidebar>
 		</section>
 	</div>

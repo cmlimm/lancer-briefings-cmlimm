@@ -2,6 +2,7 @@ import { createMemoryHistory, createWebHistory, createRouter } from "vue-router"
 
 import Status from "@/views/StatusView.vue";
 import Pilots from "@/views/PilotsView.vue";
+import Npcs from "@/views/NpcsView.vue";
 import Events from "@/views/EventsView.vue";
 import Config from "@/assets/info/general-config.json";
 
@@ -24,6 +25,13 @@ const routes = [
 		component: Pilots,
 		props: true,
 		meta: { title: `${DEFAULT_TITLE} PILOT ROSTER` },
+	},
+	{
+		path: "/npcs",
+		name: "NPCs",
+		component: Npcs,
+		props: true,
+		meta: { title: `${DEFAULT_TITLE} NPC SCANS` },
 	},
 	{
 		path: "/events",
