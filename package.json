@@ -35,5 +35,9 @@
 	},
 	"optionalDependencies": {
 		"esbuild-linux-64": "^0.15.5"
+	},
+	"allowScripts": {
+		"esbuild@0.25.5": true,
+		"typeit@8.8.7": true
 	}
 }
