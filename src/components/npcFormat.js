@@ -56,7 +56,10 @@ export function className(npc) {
 
 export function npcName(npc) {
 	const n = npc && typeof npc.name === "string" ? npc.name.trim() : "";
-	return n || className(npc);
+	var dirtyName = n || className(npc);
+	if (dirtyName.startsWith("T")) { dirtyName = dirtyName.slice(3) };
+
+	return dirtyName;
 }
 
 export function npcRole(npc) {
