@@ -1,4 +1,18 @@
-[![Netlify Status](https://api.netlify.com/api/v1/badges/55d0e9f5-8e0d-422e-a3d0-38a79ecf2413/deploy-status)](https://app.netlify.com/sites/lancer-briefings/deploys)
+# How is this different from `Kuenaimaku/lancer-briefings`
+
+This is my personal briefings page adapted for my party:
+* Union color scheme
+* Clocks on the left to save space
+* An NPC (narrative) reference in the Logs tab
+* A scanned NPC (combat) reference tab (stolen from [this Lancer briefings repo](https://github.com/tlackow94/lancer-chimera))
+  * Adapted to also be in Union colors
+  * Templates are not included in an NPC card, they are treated as separate pseudo-NPCs
+  * You can upload multiple NPCs with the same class and they will be merged in one (merged features)
+* Probably some other things, I don't remember at this point
+
+<details>
+
+<summary>Original <code>README.md</code></summary>
 
 # Lancer Briefings
 
@@ -93,3 +107,5 @@ Alternatively, if you use github, you can probably rely on github-pages. Take a 
 ## Usage within FoundryVTT
 
 install the [Inline Webviewer](https://foundryvtt.com/packages/inlinewebviewer) module and use the new button to send websites to your players - namely this one. Best viewed at 1920x1080.
+
+</details>
