@@ -55,7 +55,7 @@
 						<span><b>[{{ a.activation }}] </b></span>
 						<span v-if="a.frequency"><b>[{{ a.frequency }}]</b></span><br>
 						<span v-if="a.trigger"><i>{{ a.trigger }}</i><br></span>
-						{{ a.detail }}
+						<div class="feature-action-details" v-for="d in a.detail" :key="d.key">{{ d }}<br></div>
 					</div>
 					<div class="feature-tags" v-if="f.tags.length">
 						<span class="npc-chip" v-for="t in f.tags" :key="t">{{ t }}</span>
@@ -335,6 +335,12 @@ h3 {
 	line-height: 1.45;
 	color: var(--text-pilot-value);
 }
+
+.feature-action-details {
+	margin-top: 0.4em;
+	margin-bottom: 0.4em;
+}
+
 .npc-empty {
 	color: rgba(255, 255, 255, 0.5);
 }
