@@ -32,7 +32,7 @@
 					</div>
 					<vue-markdown-it :source="selectedEvent.content" class="markdown" />
 				</div>
-				<div class="event" v-else-if="events[0].title">
+				<div class="event" v-else-if="events.length && events[0].title">
 					<div class="name">
 						<h1>{{ events[0].location }} // {{ events[0].time }}</h1>
 						<h2>{{ events[0].title }}</h2>

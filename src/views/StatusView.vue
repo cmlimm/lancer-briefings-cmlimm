@@ -123,7 +123,7 @@ export default {
 		selectMission(slug) {
 			this.missionSlug = slug;
 			let m = this.missions.find(x => x.slug === this.missionSlug);
-			this.missionMarkdown = m.content;
+			this.missionMarkdown = m ? m.content : "";
 		},
 		setAnimate() {
 			if (this.animate) {
