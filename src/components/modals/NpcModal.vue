@@ -15,9 +15,9 @@
 						<img :src="portraits[0]" :alt="name" @error="onPortraitError" />
 					</div>
 
-					<div class="npc-chips" v-if="templates.length">
+					<!-- <div class="npc-chips" v-if="templates.length">
 						<span class="npc-chip" v-for="t in templates" :key="t">{{ t }}</span>
-					</div>
+					</div> -->
 
 					<div class="npc-stats">
 						<div class="npc-stat" v-for="s in stats.main" :key="s.label">
@@ -231,6 +231,7 @@ h3 {
 	object-fit: cover;
 	object-position: top;
 	display: block;
+	margin-bottom: 1em;
 }
 .npc-portrait img.placeholder {
 	object-fit: contain;
