@@ -57,8 +57,7 @@ export function className(npc) {
 export function npcName(npc) {
 	const n = npc && typeof npc.name === "string" ? npc.name.trim() : "";
 	var dirtyName = n || className(npc);
-	if (dirtyName.startsWith("T")) { dirtyName = dirtyName.slice(3) };
-
+	dirtyName = dirtyName.replace(/T\d |Horror |Industrial |Specop |Commander |Elite |Exotic |Grunt |Mercenary |Pirate |RPV |Ship |Spacer |Ultra |Vehicle |Veteran |Puppeteer /g, "");
 	return dirtyName;
 }
 
