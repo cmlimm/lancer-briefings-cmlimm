@@ -259,12 +259,16 @@ export default {
 						if (!hasThisFeature) {
 							this.npcsTemplates[currentType].features.push(feature);
 						}
-
 						const thisTemplate = npc.templates.find(e => e.id === feature.data.origin);
 						this.npcsTemplates[currentType].description = thisTemplate.data.description;
 					}
 				}
+
+				npc.features = npc.features.filter(function(feature) {
+								  return !feature.data.origin.startsWith("npct");
+								});
 			};
+
 			const templatePseudoNpc = {
 			    "name": "",
 			    "note": "",

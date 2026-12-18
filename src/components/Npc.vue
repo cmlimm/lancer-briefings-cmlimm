@@ -14,10 +14,6 @@
 				</div>
 
 				<div class="npc-info">
-					<div class="npc-chips" v-if="templates.length">
-						<span class="npc-chip template" v-for="t in templates" :key="t">{{ t }}</span>
-					</div>
-
 					<div class="npc-description" v-if="n.description" v-html="n.description"></div>
 
 					<div class="npc-stats">
