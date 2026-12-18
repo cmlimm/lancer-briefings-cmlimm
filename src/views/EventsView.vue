@@ -87,6 +87,8 @@ export default {
 	},
 	data() {
 		return {
+			animateView: this.animate,
+			animationDelay: "0s",
 			selectedEvent:{
 				type: Object,
 			}

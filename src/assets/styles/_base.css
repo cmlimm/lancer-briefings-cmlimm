@@ -106,7 +106,7 @@ header {
 	font-size: 32px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.15em;
@@ -117,7 +117,7 @@ header {
 	font-size: 32px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.12em;
@@ -129,7 +129,7 @@ header {
 	font-size: 24px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
@@ -140,7 +140,7 @@ header {
 	font-size: 24px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Titillium Web", cursive;
+	font-family: "Titillium Web", "Roboto", sans-serif;
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.02em;
@@ -234,7 +234,7 @@ div.location-info {
 	font-size: 18px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
@@ -428,7 +428,7 @@ section .section-header h1 {
 	font-size: 26px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
@@ -458,7 +458,7 @@ section .section-header h1 {
 	margin: 0%;
 	margin-bottom: 0.5em;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
@@ -522,7 +522,7 @@ section .section-header h1 {
 	margin-top: 0.5em;
 	margin-bottom: 0.5em;
 	padding-left: 0.75em;
-	font-family: "Titillium Web", cursive;
+	font-family: "Titillium Web", "Roboto", sans-serif;
 	font-weight: 400;
 	display: flex;
 	align-items: center;
@@ -550,7 +550,7 @@ section .section-header h1 {
 	font-size: 18px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
@@ -690,7 +690,7 @@ section .section-header h1 {
 }
 
 .reserve .description {
-	font-family: "Titillium Web", cursive;
+	font-family: "Titillium Web", "Roboto", sans-serif;
 	font-weight: 400;
 	color: var(--text-markdown-p);
 	margin: 0.2em;
@@ -850,7 +850,7 @@ section .section-header h1 {
 	font-size: 18px;
 	margin: 0%;
 	color: var(--text-location);
-	font-family: "Titillium Web", cursive;
+	font-family: "Titillium Web", "Roboto", sans-serif;
 	font-weight: bold;
 	text-transform: uppercase;
 	letter-spacing: 0.5px;
@@ -949,7 +949,7 @@ section .section-header h1 {
 	font-size: 26px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
@@ -1021,7 +1021,7 @@ section .section-header h1 {
 	font-size: 26px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
@@ -1095,7 +1095,7 @@ section .section-header h1 {
 	font-size: 26px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
@@ -1227,7 +1227,7 @@ section .section-header h1 {
 	font-size: 26px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
@@ -1340,7 +1340,7 @@ section .section-header h1 {
 	margin: 0%;
 	margin-bottom: 0.25em;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
@@ -1412,7 +1412,7 @@ section .section-header h1 {
 	font-size: 18px;
 	margin: 0%;
 	color: var(--text-location);
-	font-family: "Titillium Web", cursive;
+	font-family: "Titillium Web", "Roboto", sans-serif;
 	font-weight: bold;
 	text-transform: uppercase;
 	letter-spacing: 0.5px;
@@ -1438,7 +1438,7 @@ section .section-header h1 {
 }
 
 .clock-summary {
-	font-family: "Titillium Web", cursive;
+	font-family: "Titillium Web", "Roboto", sans-serif;
 	font-weight: 400;
 	color: var(--text-markdown-p);
 	margin: 0.2em;
@@ -1452,7 +1452,7 @@ section .section-header h1 {
 div.markdown {
 	font-size: 16px;
 	margin: 0%;
-	font-family: "Titillium Web", cursive;
+	font-family: "Titillium Web", "Roboto", sans-serif;
 	font-weight: 400;
 	color: var(--text-markdown-p);
 	border-bottom: 1px solid var(--primary-color);
@@ -1504,7 +1504,7 @@ div.markdown h2 {
 	margin: 0%;
 	margin-bottom: 1em;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
@@ -1577,7 +1577,7 @@ div.markdown ol li {
 	font-size: 32px;
 	margin: 0%;
 	align-self: center;
-	font-family: "Big Shoulders Display", cursive;
+	font-family: "Big Shoulders Display", "Roboto", sans-serif;
 	font-weight: 800;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
