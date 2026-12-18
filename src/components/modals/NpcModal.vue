@@ -52,10 +52,16 @@
 					</div>
 					<div class="feature-details" v-if="f.details.length">{{ f.details.join(" // ") }}</div>
 					<div class="feature-actions" v-if="f.hasActions" v-for="a in f.actions" :key="a.key">
+						<!-- <span>[{{ a.name }}] </span> -->
 						<span><b>[{{ a.activation }}] </b></span>
 						<span v-if="a.frequency"><b>[{{ a.frequency }}]</b></span><br>
 						<span v-if="a.trigger"><i>{{ a.trigger }}</i><br></span>
 						<div class="feature-action-details" v-for="d in a.detail" :key="d.key">{{ d }}<br></div>
+					</div>
+					<div class="feature-actions" v-if="f.hasDeployables" v-for="d in f.deployables" :key="d.key">
+						<!-- <span>[{{ d.name }}] </span> -->
+						<span><b>[{{ d.activation }}] </b></span>
+						<div class="feature-action-details" v-for="det in d.detail" :key="det.key">{{ det }}<br></div>
 					</div>
 					<div class="feature-tags" v-if="f.tags.length">
 						<span class="npc-chip" v-for="t in f.tags" :key="t">{{ t }}</span>

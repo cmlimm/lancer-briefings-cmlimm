@@ -129,7 +129,9 @@ export function featureView(feature, npc) {
 	const type = d.type || "Feature";
 	const details = [];
 	const hasActions = Boolean(d.actions);
+	const hasDeployables = Boolean(d.deployables);
 	const actions = [];
+	const deployables = [];
 
 	if (type === "Weapon") {
 		if (d.weapon_type) details.push(d.weapon_type);
@@ -156,10 +158,21 @@ export function featureView(feature, npc) {
 	if (hasActions) {
 		for (let action of d.actions) {
 			actions.push({
+				name: action.name,
 				activation: action.activation.toUpperCase(),
 				frequency: action.frequency ? action.frequency.toUpperCase() : "",
 				trigger: action.trigger ? action.trigger : "",
-				detail: action.detail ? action.detail.split("<br>") : "",
+				detail: (action.detail || action.effect) ? (action.detail || action.effect).split("<br>") : [],
+			});
+		}
+	}
+
+	if (hasDeployables) {
+		for (let deployable of d.deployables) {
+			deployables.push({
+				name: deployable.name,
+				activation: deployable.activation.toUpperCase(),
+				detail: (deployable.detail || deployable.effect) ? (deployable.detail || deployable.effect).split("<br>") : [],
 			});
 		}
 	}
@@ -173,6 +186,8 @@ export function featureView(feature, npc) {
 		details,
 		actions,
 		hasActions,
+		deployables,
+		hasDeployables,
 		trigger: tierText(d.trigger, i),
 		effect: tierText(d.effect, i),
 		onHit: tierText(d.on_hit ? d.on_hit.detail : "", i),
