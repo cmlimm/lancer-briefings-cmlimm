@@ -10,6 +10,8 @@ This is my personal briefings page adapted for my party:
   * You can upload multiple NPCs with the same class and they will be merged in one (merged features)
 * Probably some other things, I don't remember at this point
 
+Token images for NPCs are not saved anywhere in the repo, you can get them [here](https://pishly.itch.io/pishly-lancer-tokens), courtesy of [Pishly](https://pishly.itch.io/)!
+
 <details>
 
 <summary>Original <code>README.md</code></summary>
