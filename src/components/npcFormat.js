@@ -159,7 +159,7 @@ export function featureView(feature, npc) {
 				activation: action.activation.toUpperCase(),
 				frequency: action.frequency ? action.frequency.toUpperCase() : "",
 				trigger: action.trigger ? action.trigger : "",
-				detail: action.detail.split("<br>"),
+				detail: action.detail ? action.detail.split("<br>") : "",
 			});
 		}
 	}
