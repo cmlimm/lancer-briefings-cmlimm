@@ -43,7 +43,7 @@ export default {
 			if (pilot) {
 				return pilot.cloud_portrait;
 			}
-		},
+		}
 	},
 	methods: {},
 };

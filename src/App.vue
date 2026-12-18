@@ -139,6 +139,15 @@ export default {
 			pilot.cloud_portrait = pilot.cloud_portrait ?? pilot.img?.cloud_portrait ?? "";
 			pilot.clocks = pilot.clocks ?? [];
 			pilot.reserves = pilot.reserves ?? [];
+			pilot.reserves = pilot.reserves.filter(function(reserve) {
+								  return (reserve.id != "reserve_talent" &&
+								  		  reserve.id != "reserve_skill" &&
+								  		  reserve.id != "reserve_sp" &&
+								  		  reserve.id != "reserve_mechskill" &&
+								  		  reserve.id != "reserve_license" &&
+								  		  reserve.id != "reserve_corebonus" &&
+								  		  !reserve.id.startsWith("reserve_systems_reinforcement"));
+								});
 			return pilot;
 		},
 		async importPilots(files) {
