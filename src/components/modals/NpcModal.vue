@@ -56,12 +56,17 @@
 						<span><b>[{{ a.activation }}] </b></span>
 						<span v-if="a.frequency"><b>[{{ a.frequency }}]</b></span><br>
 						<span v-if="a.trigger"><i>{{ a.trigger }}</i><br></span>
-						<div class="feature-action-details" v-for="d in a.detail" :key="d.key">{{ d }}<br></div>
+						<div class="feature-action-details" v-for="d in a.detail" :key="d.key"><div v-html="d"></div></div>
 					</div>
 					<div class="feature-actions" v-if="f.hasDeployables" v-for="d in f.deployables" :key="d.key">
 						<!-- <span>[{{ d.name }}] </span> -->
 						<span><b>[{{ d.activation }}] </b></span>
-						<div class="feature-action-details" v-for="det in d.detail" :key="det.key">{{ det }}<br></div>
+						<div class="feature-action-details" v-for="det in d.detail" :key="det.key">
+							<div v-html="det"></div>
+						</div>
+						<div class="feature-action-details-deployables-stats" v-if="d.hasStats">
+							Size {{d.size}} // HP {{d.hp}} // Evasion {{d.evasion}} // E-Def {{d.edef}}
+						</div>
 					</div>
 					<div class="feature-tags" v-if="f.tags.length">
 						<span class="npc-chip" v-for="t in f.tags" :key="t">{{ t }}</span>
@@ -346,6 +351,13 @@ h3 {
 .feature-action-details {
 	margin-top: 0.4em;
 	margin-bottom: 0.4em;
+}
+
+
+.feature-action-details-deployables-stats {
+	font-family: "Inconsolata", monospace;
+	font-size: 15px;
+	color: var(--text-pilot-value);
 }
 
 .npc-empty {

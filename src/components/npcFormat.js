@@ -162,7 +162,7 @@ export function featureView(feature, npc) {
 				activation: action.activation.toUpperCase(),
 				frequency: action.frequency ? action.frequency.toUpperCase() : "",
 				trigger: action.trigger ? action.trigger : "",
-				detail: (action.detail || action.effect) ? (action.detail || action.effect).split("<br>") : [],
+				detail: tierText((action.detail || action.effect) ? (action.detail || action.effect) : "").split("<br>"),
 			});
 		}
 	}
@@ -172,7 +172,12 @@ export function featureView(feature, npc) {
 			deployables.push({
 				name: deployable.name,
 				activation: deployable.activation.toUpperCase(),
-				detail: (deployable.detail || deployable.effect) ? (deployable.detail || deployable.effect).split("<br>") : [],
+				detail: tierText((deployable.detail || deployable.effect) ? (deployable.detail || deployable.effect) : "").split("<br>"),
+				size: deployable.size,
+				hp: tierValue(deployable.hp, i),
+				evasion: tierValue(deployable.evasion, i),
+				edef: tierValue(deployable.edef, i),
+				hasStats: (deployable.size && deployable.hp && deployable.evasion && deployable.edef),
 			});
 		}
 	}
