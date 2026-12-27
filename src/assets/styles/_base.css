@@ -23,7 +23,7 @@
 	--text-mission-status: rgba(0, 0, 0, 0.87);
 	--mission-start: #D3D3D3;
 	--mission-partial: #ffbe00;
-	--mission-success: ##5b863f;
+	--mission-success: #5b863f;
 	--mission-failure: rgba(176, 45, 45, 1);
 	--primary-logo: #0C3C40;
 	--secondary-logo: #146464;
@@ -587,15 +587,15 @@ section .section-header h1 {
 }
 
 .mission .partial-success {
-	background-color: var(--mission-partial);
+	color: var(--mission-partial);
 }
 
 .mission .success {
-	background-color: var(--mission-success);
+	color: var(--mission-success);
 }
 
 .mission .failure {
-	background-color: var(--mission-failure);
+	color: var(--mission-failure);
 }
 
 .mission.active {
